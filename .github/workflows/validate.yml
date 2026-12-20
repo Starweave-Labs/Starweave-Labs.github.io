@@ -17,5 +17,19 @@ jobs:
     steps:
       - name: Check out website
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Validate static website
-        run: python3 -I scripts/check_site.py
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Build website
+        run: npm run build
+      - name: Validate publishable website
+        run: python3 -I scripts/check_site.py dist
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+      - name: Run browser regression
+        run: npx playwright test

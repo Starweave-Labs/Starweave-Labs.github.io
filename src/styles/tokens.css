@@ -1,0 +1,25 @@
+:root {
+  color-scheme: dark;
+  --ink: #080d16;
+  --ink-deep: #050910;
+  --surface: #0d1725;
+  --surface-raised: #122236;
+  --surface-glass: rgb(13 23 37 / 72%);
+  --surface-glass-strong: rgb(13 23 37 / 90%);
+  --paper: #f2efe7;
+  --paper-soft: #d7dde7;
+  --mint: #a7f3d0;
+  --mint-bright: #c8ffe5;
+  --mint-dim: #6fcfa9;
+  --violet: #a9b8ff;
+  --muted: #a8b8ca;
+  --steel: #8399b1;
+  --line: rgb(147 177 204 / 18%);
+  --line-strong: rgb(167 243 208 / 34%);
+  --gutter: clamp(1.125rem, 4vw, 3rem);
+  --max-width: 1240px;
+  --header-height: 82px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

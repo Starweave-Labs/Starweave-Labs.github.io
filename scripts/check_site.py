@@ -16,7 +16,7 @@ from urllib.parse import unquote, urlsplit
 
 SITE_URL = "https://starweave-labs.github.io/"
 VOID_TAGS = frozenset("area base br col embed hr img input link meta param source track wbr".split())
-ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
+ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "dist"
 errors: list[str] = []
 
 
@@ -250,7 +250,7 @@ error_page = documents.get(ROOT / "404.html")
 if error_page and "noindex" not in error_page.metadata.get("robots", ""):
     fail("404.html", "error page must carry a noindex robots directive")
 
-for css in sorted((ROOT / "assets").glob("*.css")):
+for css in sorted(ROOT.rglob("*.css")):
     for url in re.findall(r"url\(\s*['\"]?([^)'\"\s]+)", css.read_text(encoding="utf-8")):
         if url.startswith("#"):
             continue
